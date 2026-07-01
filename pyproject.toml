@@ -1,0 +1,17 @@
+[project]
+name = "tlsexp"
+version = "0.1.0"
+description = "Check TLS certificate expiry for a host list and fail below a threshold."
+requires-python = ">=3.10"
+authors = [{ name = "Liam Hayes" }]
+dependencies = []
+
+[project.scripts]
+tlsexp = "tlsexp:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["tlsexp", "model", "cache"]
