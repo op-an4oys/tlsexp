@@ -76,3 +76,10 @@ class CacheTest(unittest.TestCase):
         self.addCleanup(cache.close)
         cache.put(CertResult("api.internal.lan", 443, True, days_left=63), 21)
         self.assertIsNone(cache.get("api.internal.lan", 30))
+
+    def test_stale_rows_are_ignored(self):
+        cache = ResultCache(self.path)
+        self.addCleanup(cache.close)
+        cache.put(CertResult("api.internal.lan", 443, True, days_left=63), 21)
+        cache.ttl = -1
+        self.assertIsNone(cache.get("api.internal.lan", 21))
